@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلطان كوفي هاوس | Alsultan Coffee House</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri, Cairo & Playfair Display / Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0d0907',
+                        mahogany: '#17100c',
+                        espresso: '#211711',
+                        walnut: '#2f2017',
+                        amberGlow: '#d4a359',
+                        amberLight: '#e5be7e',
+                        amberDark: '#8f5b24',
+                        parchment: '#f2e8d9',
+                        mutedSand: '#b8a690',
+                    },
+                    fontFamily: {
+                        serifAr: ['"Amiri"', 'serif'],
+                        sansAr: ['"Cairo"', 'sans-serif'],
+                        serifEn: ['"Playfair Display"', 'serif'],
+                        garamond: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #0d0907; }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 163, 89, 0.4); border-radius: 10px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: #0d0907;
+            color: #f2e8d9;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Real Venue Photo Parallax Watermark Layer */
+        #venue-bg {
+            position: fixed;
+            inset: -8%;
+            width: 116%;
+            height: 116%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to bottom, rgba(13,9,7,0.82) 0%, rgba(13,9,7,0.68) 45%, rgba(13,9,7,0.88) 100%),
+                radial-gradient(circle at 50% 35%, rgba(212, 163, 89, 0.14) 0%, rgba(13,9,7,0.86) 75%),
+                url('assets/venue/fireplace-lattes.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: sepia(0.24) contrast(1.08) brightness(0.62);
+            will-change: transform;
+        }
+
+        /* Subtle Text Watermark Pattern Over Photo */
+        #watermark-text-layer {
+            position: fixed;
+            inset: -25%;
+            width: 150%;
+            height: 150%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            transform: rotate(-18deg);
+            will-change: transform;
+        }
+        .wm-row {
+            display: flex;
+            white-space: nowrap;
+            gap: 5rem;
+            margin-bottom: 5.5rem;
+            opacity: 0.045;
+            user-select: none;
+        }
+        .wm-word {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(1.8rem, 4vw, 3.3rem);
+            letter-spacing: 0.15em;
+            color: #e5be7e;
+        }
+
+        /* Dark Vintage Glass Card */
+        .lounge-card {
+            background: linear-gradient(145deg, rgba(33, 23, 17, 0.8), rgba(18, 12, 9, 0.88));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 163, 89, 0.22);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease;
+        }
+        .lounge-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(229, 190, 126, 0.58);
+            box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.85),
+                        0 0 28px -8px rgba(212, 163, 89, 0.24);
+        }
+
+        /* Sticky Header Glass */
+        .lounge-nav {
+            background: rgba(15, 10, 7, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(212, 163, 89, 0.22);
+        }
+
+        /* Gold Shimmer Text */
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .gold-shimmer {
+            background: linear-gradient(90deg, #8f5b24 0%, #e5be7e 35%, #d4a359 50%, #e5be7e 65%, #8f5b24 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 6.5s linear infinite;
+        }
+
+        /* Candlelight Ambient Pulse */
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.06); }
+        }
+        .candle-aura {
+            animation: candleFlicker 5s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Spinning Vintage Vinyl */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spin {
+            animation: spinSlow 6s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+
+        /* Equalizer Bars */
+        @keyframes eqAnim {
+            0%, 100% { height: 22%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            width: 2.5px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #8f5b24, #e5be7e);
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqAnim 0.8s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqAnim 0.55s ease-in-out infinite 0.15s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqAnim 0.9s ease-in-out infinite 0.25s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqAnim 0.65s ease-in-out infinite 0.1s; }
+
+        /* Intro Curtain */
+        #intro-overlay {
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+        }
+        #intro-overlay.hidden-curtain {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Image Frame Hover Zoom */
+        .drink-img-wrap img, .gallery-img-wrap img {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lounge-card:hover .drink-img-wrap img,
+        .gallery-card:hover .gallery-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-amberGlow/30 selection:text-parchment">
+
+    <!-- ==================== REAL VENUE PARALLAX WATERMARK BG ==================== -->
+    <div id="venue-bg" aria-hidden="true"></div>
+    <div id="watermark-text-layer" aria-hidden="true"></div>
+
+    <!-- ==================== NATIVE MOBILE-SAFE JAZZ AUDIO ==================== -->
+    <audio id="jazz-audio" src="assets/audio/noble-blood-jazz.wav?v=2" loop preload="auto" playsinline webkit-playsinline></audio>
+
+    <!-- ==================== WELCOME SPLASH SCREEN ==================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-obsidian/92 backdrop-blur-xl">
+        <div class="absolute w-80 h-80 rounded-full bg-amberGlow/15 blur-[110px] candle-aura pointer-events-none"></div>
+
+        <div class="relative w-full max-w-md rounded-3xl overflow-hidden lounge-card border border-amberGlow/40 shadow-2xl">
+            <div class="relative h-48 w-full overflow-hidden">
+                <img src="assets/venue/fireplace-lattes.jpg"
+                     alt="السلطان كوفي هاوس"
+                     fetchpriority="high"
+                     class="w-full h-full object-cover object-center brightness-85">
+                <div class="absolute inset-0 bg-gradient-to-t from-mahogany via-mahogany/35 to-transparent"></div>
+                <div class="absolute bottom-3 inset-x-0 text-center">
+                    <span class="font-serifEn italic text-amberLight tracking-[0.22em] text-xs uppercase drop-shadow">Alsultan Coffee House &amp; Cigar Lounge</span>
+                </div>
+            </div>
+
+            <div class="p-7 sm:p-8 text-center">
+                <h1 class="font-serifAr text-3xl sm:text-4xl font-bold text-parchment mb-2.5">
+                    أهلاً بكم في السلطان كوفي هاوس
+                </h1>
+                <p class="text-mutedSand text-sm leading-relaxed mb-5">
+                    أجواء كلاسيكية دافئة، قهوة مختصة، حلويات فاخرة، وموسيقى جاز راقية تمنحك تجربة استثنائية.
+                </p>
+
+                <!-- Track Info Pill -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-obsidian/75 border border-amberGlow/30 text-xs text-mutedSand mb-6">
+                    <i class="ph-fill ph-vinyl-record text-amberGlow text-base animate-spin" style="animation-duration: 5s;"></i>
+                    <span>المقطوعة المصاحبة: <strong class="font-serifEn italic text-amberLight">Noble Blood (Jazz Suite)</strong></span>
+                </div>
+
+                <button onclick="enterMenu(true)" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amberDark via-amberGlow to-amberDark text-obsidian font-extrabold text-sm sm:text-base shadow-xl hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+                    <i class="ph-fill ph-play-circle text-xl"></i>
+                    <span>ادخل المنيو مع الموسيقى</span>
+                </button>
+
+                <button onclick="enterMenu(false)" class="mt-4 text-xs text-mutedSand/75 hover:text-amberLight underline underline-offset-4 transition-colors">
+                    تصفح المنيو بدون موسيقى
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER / HERO ==================== -->
+    <header class="relative z-10 pt-7 pb-5 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="flex items-center justify-between gap-4 mb-5">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-walnut to-obsidian border border-amberGlow/50 flex items-center justify-center shadow-lg shrink-0">
+                    <i class="ph-fill ph-crown text-amberLight text-2xl sm:text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serifAr text-2xl sm:text-4xl font-bold text-parchment leading-none mb-1">
+                        السلطان كوفي هاوس
+                    </h1>
+                    <p class="font-serifEn italic text-xs sm:text-sm gold-shimmer font-semibold tracking-[0.14em]">
+                        Alsultan Coffee House • Cigar &amp; Coffee Lounge
+                    </p>
+                </div>
+            </div>
+
+            <!-- Smart Mood Recommender Button -->
+            <button onclick="openMoodModal()" class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amberDark/90 to-amberGlow/90 text-obsidian text-xs sm:text-sm font-extrabold shadow-lg hover:brightness-110 active:scale-95 transition-all shrink-0">
+                <i class="ph-fill ph-sparkle text-base"></i>
+                <span>مزاجك الآن؟</span>
+            </button>
+        </div>
+
+        <!-- Venue Info & Minimum Charge Banner (Extracted from Official Menu) -->
+        <div class="lounge-card rounded-2xl p-4 mb-5 border-amberGlow/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <div class="flex items-center gap-2 text-amberLight font-semibold">
+                        <i class="ph-fill ph-clock text-amberGlow text-base"></i>
+                        <span>أوقات العمل: 11:00 صباحاً – 1:00 بعد منتصف الليل</span>
+                    </div>
+                    <button onclick="scrollToSection('atmosphere')" class="flex items-center gap-1.5 text-parchment/90 hover:text-amberLight transition-colors underline underline-offset-4">
+                        <i class="ph-fill ph-images text-amberGlow text-base"></i>
+                        <span>شاهد الجلسات والأجواء (6 صور)</span>
+                    </button>
+                </div>
+                <div class="flex items-start sm:items-center gap-2 text-mutedSand text-[11px] sm:text-xs bg-obsidian/55 border border-amberGlow/20 px-3 py-2 rounded-xl">
+                    <i class="ph-fill ph-info text-amberGlow text-base shrink-0 mt-0.5 sm:mt-0"></i>
+                    <span>ملاحظة: الحد الأدنى لفاتورة الشخص الواحد لا يقل عن <strong class="text-amberLight">5,000 د.ع</strong> في حال عدم شراء أي سيكار.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="space-y-3 reveal visible">
+            <div class="relative">
+                <i class="ph ph-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-amberLight/60 text-lg"></i>
+                <input id="search-input" type="text" placeholder="ابحث عن مشروب أو حلوى (سبانش لاتيه، براونيز، موهيتو، V60، كرك...)"
+                    class="w-full pr-11 pl-10 py-3.5 rounded-2xl bg-mahogany/85 border border-amberGlow/25 text-sm text-parchment placeholder:text-mutedSand/55 focus:outline-none focus:border-amberGlow focus:ring-2 focus:ring-amberGlow/20 backdrop-blur-md transition-all">
+                <button id="clear-search" onclick="clearSearch()" aria-label="مسح البحث" class="hidden absolute left-3.5 top-1/2 -translate-y-1/2 text-mutedSand hover:text-parchment">
+                    <i class="ph-fill ph-x-circle text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Quick Filter Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-chips">
+                <button data-filter="all" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border transition-all bg-amberGlow text-obsidian border-amberGlow">الكل</button>
+                <button data-filter="popular" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow">الأكثر طلباً</button>
+                <button data-filter="snacks" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow">سناك وحلويات</button>
+                <button data-filter="hot" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow">مشروبات حارّة</button>
+                <button data-filter="cold" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow">مشروبات باردة</button>
+                <button data-filter="refreshing" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow">منعش</button>
+                <button data-filter="sweet" class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow">حلو</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== STICKY CATEGORY TABS ==================== -->
+    <nav class="sticky top-0 z-30 lounge-nav py-3 px-4 sm:px-6 transition-shadow duration-300" id="sticky-nav" aria-label="أقسام المنيو">
+        <div class="max-w-6xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar" id="category-nav">
+            <!-- Populated by JS -->
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN MENU CONTAINER ==================== -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-14" id="menu-container">
+        <!-- Menu Sections populated by JS -->
+    </main>
+
+    <!-- ==================== OUR ATMOSPHERE & SEATING GALLERY ==================== -->
+    <section id="section-atmosphere" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-20 scroll-mt-24 reveal">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-amberGlow/25 pb-4 mb-6">
+            <div>
+                <p class="font-serifEn italic text-amberGlow text-xs tracking-[0.2em] uppercase mb-1">Our Lounge &amp; Seating</p>
+                <h2 class="font-serifAr text-3xl sm:text-4xl font-bold text-parchment leading-none">الجلسات وأجواء السلطان</h2>
+            </div>
+            <span class="text-xs text-mutedSand/80 flex items-center gap-1.5">
+                <i class="ph ph-magnifying-glass-plus text-amberGlow"></i>
+                اضغط على أي صورة للتكبير والتصفح
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="atmosphere-gallery">
+            <!-- Populated by JS with all 6 real venue photos -->
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 max-w-6xl mx-auto px-6 pb-36 text-center border-t border-amberGlow/15 pt-8 space-y-2">
+        <p class="font-serifEn italic text-amberLight text-xl font-semibold">Alsultan Coffee House</p>
+        <p class="text-xs text-mutedSand/80">السلطان كوفي هاوس • كلاسيكية المكان وفخامة المذاق</p>
+        <p class="text-[11px] text-mutedSand/60">يومياً 11:00 ص – 1:00 ص • جميع الأسعار بالدينار العراقي (د.ع)</p>
+
+        <!-- Developer Credit -->
+        <div class="pt-4 mt-4 border-t border-amberGlow/10 flex flex-col items-center gap-2">
+            <div class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 px-4 py-2 rounded-2xl bg-mahogany/75 border border-amberGlow/25 text-xs">
+                <span class="text-mutedSand/85">تصميم وتطوير</span>
+                <span class="font-serifEn italic font-bold text-amberLight tracking-wide" dir="ltr">by Dev ayoa</span>
+                <span class="text-amberGlow/40">•</span>
+                <a href="https://wa.me/9647838896681" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-parchment hover:text-amberLight font-semibold transition-colors">
+                    <i class="ph-fill ph-whatsapp-logo text-amberGlow text-base"></i>
+                    <span dir="ltr">+9647838896681</span>
+                </a>
+                <a href="tel:+9647838896681" aria-label="اتصال مباشر"
+                   class="w-6 h-6 rounded-full bg-amberGlow/15 border border-amberGlow/30 text-amberLight hover:bg-amberGlow hover:text-obsidian flex items-center justify-center transition-colors">
+                    <i class="ph-fill ph-phone text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING VINTAGE VINYL JAZZ PLAYER ==================== -->
+    <div id="jazz-player" class="fixed bottom-4 left-3 sm:left-6 z-40 max-w-[calc(100vw-115px)]">
+        <div class="flex items-center gap-3 px-3 py-2 rounded-2xl lounge-card border border-amberGlow/45 shadow-2xl">
+            <button onclick="toggleJazzMusic()" aria-label="تشغيل أو إيقاف الموسيقى"
+                class="relative w-11 h-11 rounded-full bg-obsidian border-2 border-amberGlow/60 flex items-center justify-center shrink-0 overflow-hidden shadow-inner hover:scale-105 active:scale-95 transition-transform">
+                <div id="vinyl-disc" class="w-full h-full rounded-full vinyl-spin vinyl-paused flex items-center justify-center"
+                     style="background: repeating-radial-gradient(circle, #17100c 0px, #17100c 2px, #2b1e16 3px, #17100c 4px);">
+                    <div class="w-4 h-4 rounded-full bg-amberGlow flex items-center justify-center">
+                        <i id="music-icon" class="ph-fill ph-play text-obsidian text-[10px]"></i>
+                    </div>
+                </div>
+            </button>
+
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <p class="font-serifEn italic text-xs sm:text-sm font-bold text-amberLight truncate leading-tight">Noble Blood</p>
+                    <div id="equalizer" class="flex items-end gap-[2px] h-3.5 shrink-0">
+                        <span class="eq-bar h-1"></span>
+                        <span class="eq-bar h-2"></span>
+                        <span class="eq-bar h-1.5"></span>
+                        <span class="eq-bar h-1"></span>
+                    </div>
+                </div>
+                <p id="music-section-label" class="text-[10px] text-mutedSand/85 truncate leading-tight mt-0.5">متوقف مؤقتاً • Jazz Suite</p>
+            </div>
+
+            <div class="flex items-center gap-2 pr-2 border-r border-amberGlow/20">
+                <button onclick="toggleMute()" class="text-amberLight/85 hover:text-amberGlow transition-colors p-1" aria-label="كتم أو إعادة الصوت">
+                    <i id="mute-icon" class="ph-fill ph-speaker-high text-base"></i>
+                </button>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="مستوى الصوت"
+                    class="hidden sm:block w-16 accent-[#d4a359] cursor-pointer h-1 bg-walnut rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING ORDER TRAY BUTTON ==================== -->
+    <div class="fixed bottom-4 right-3 sm:right-6 z-40">
+        <button onclick="openCartModal()" class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-amberDark to-amberGlow text-obsidian font-extrabold shadow-2xl border border-amberLight/40 hover:brightness-110 active:scale-95 transition-all">
+            <div class="relative">
+                <i class="ph-fill ph-shopping-bag text-xl"></i>
+                <span id="cart-badge" class="hidden absolute -top-2 -left-2 min-w-[18px] h-[18px] px-1 rounded-full bg-obsidian text-amberLight border border-amberGlow text-[10px] font-extrabold flex items-center justify-center">0</span>
+            </div>
+            <span class="text-sm">طلبي</span>
+            <span id="cart-total-pill" class="hidden md:inline-block text-xs font-bold border-r border-obsidian/25 pr-2.5">0 د.ع</span>
+        </button>
+    </div>
+
+    <!-- ==================== ITEM DETAIL MODAL ==================== -->
+    <div id="item-modal" onclick="closeItemModal()" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-obsidian/82 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-mahogany border border-amberGlow/40 shadow-2xl overflow-hidden">
+            <div class="relative h-64 w-full bg-[#e6d5bc]">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-mahogany via-transparent to-obsidian/35"></div>
+                <button onclick="closeItemModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-obsidian/75 border border-amberGlow/40 text-parchment flex items-center justify-center hover:bg-obsidian transition-colors">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+                <span id="modal-size-badge" class="hidden absolute bottom-3 right-4 px-3 py-1 rounded-full bg-obsidian/80 border border-amberGlow/40 text-[11px] font-bold text-amberLight"></span>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <span id="modal-category" class="text-[11px] font-bold text-amberGlow uppercase tracking-wider"></span>
+                    <h3 id="modal-name-ar" class="font-serifAr text-3xl font-bold text-parchment leading-tight mt-0.5"></h3>
+                    <p id="modal-name-en" class="font-serifEn italic text-xs text-mutedSand"></p>
+                </div>
+                <p id="modal-desc" class="text-sm text-mutedSand/90 leading-relaxed"></p>
+                <div class="flex items-center justify-between py-3 px-4 rounded-2xl bg-espresso border border-amberGlow/20">
+                    <span class="text-xs text-mutedSand">السعر</span>
+                    <span id="modal-price" class="text-xl font-extrabold text-amberLight"></span>
+                </div>
+                <button id="modal-add-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amberDark to-amberGlow text-obsidian font-extrabold text-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg">
+                    <i class="ph-fill ph-plus-circle text-lg"></i>
+                    <span>إضافة إلى سلة الطلبات</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL (LOUNGE GALLERY WITH NAV) ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/92 backdrop-blur-xl">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full rounded-3xl overflow-hidden border border-amberGlow/40 shadow-2xl bg-mahogany">
+            <button onclick="closeLightbox()" aria-label="إغلاق" class="absolute top-3 left-3 z-20 w-10 h-10 rounded-full bg-obsidian/80 border border-amberGlow/40 text-parchment flex items-center justify-center hover:bg-obsidian transition-colors">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+            <div class="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-obsidian/80 border border-amberGlow/35 text-xs font-bold text-amberLight">
+                <span id="lightbox-counter">1 / 6</span>
+            </div>
+
+            <div class="relative bg-obsidian flex items-center justify-center">
+                <button onclick="stepLightbox(-1)" aria-label="الصورة السابقة" class="absolute right-3 z-20 w-10 h-10 rounded-full bg-obsidian/75 border border-amberGlow/40 text-amberLight flex items-center justify-center hover:bg-amberGlow hover:text-obsidian transition-all">
+                    <i class="ph-bold ph-caret-right text-lg"></i>
+                </button>
+                <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain">
+                <button onclick="stepLightbox(1)" aria-label="الصورة التالية" class="absolute left-3 z-20 w-10 h-10 rounded-full bg-obsidian/75 border border-amberGlow/40 text-amberLight flex items-center justify-center hover:bg-amberGlow hover:text-obsidian transition-all">
+                    <i class="ph-bold ph-caret-left text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4 text-center border-t border-amberGlow/20">
+                <p id="lightbox-caption" class="font-serifAr text-xl font-bold text-amberLight"></p>
+                <p id="lightbox-sub" class="text-xs text-mutedSand/80 mt-0.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SMART MOOD MATCHER MODAL ==================== -->
+    <div id="mood-modal" onclick="closeMoodModal()" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-obsidian/80 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-mahogany border border-amberGlow/40 shadow-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph-fill ph-sparkle text-amberGlow text-2xl"></i>
+                    <h3 class="font-serifAr text-2xl font-bold text-parchment">مزاجك الآن؟</h3>
+                </div>
+                <button onclick="closeMoodModal()" aria-label="إغلاق" class="w-8 h-8 rounded-full bg-espresso border border-amberGlow/25 text-mutedSand flex items-center justify-center">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <p class="text-sm text-mutedSand">اختر أجواءك وسنرشح لك الاختيار المثالي من قائمة السلطان كوفي هاوس:</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="suggestByMood('calm')" class="p-4 rounded-2xl lounge-card text-right">
+                    <div class="font-bold text-sm text-amberLight mb-1">رايق وهادئ</div>
+                    <div class="text-[11px] text-mutedSand/75">قهوة مختصة ودافئة</div>
+                </button>
+                <button onclick="suggestByMood('refreshing')" class="p-4 rounded-2xl lounge-card text-right">
+                    <div class="font-bold text-sm text-amberLight mb-1">منعش ومشرق</div>
+                    <div class="text-[11px] text-mutedSand/75">موهيتو وعصائر طازجة</div>
+                </button>
+                <button onclick="suggestByMood('energy')" class="p-4 rounded-2xl lounge-card text-right">
+                    <div class="font-bold text-sm text-amberLight mb-1">طاقة وتركيز</div>
+                    <div class="text-[11px] text-mutedSand/75">اسبريسو وكولد برو ومكسيكي</div>
+                </button>
+                <button onclick="suggestByMood('sweet')" class="p-4 rounded-2xl lounge-card text-right">
+                    <div class="font-bold text-sm text-amberLight mb-1">حلو ومخملي</div>
+                    <div class="text-[11px] text-mutedSand/75">كيك وميلك شيك وأفوكاتو</div>
+                </button>
+            </div>
+            <div id="mood-result" class="hidden p-4 rounded-2xl bg-espresso border border-amberGlow/40 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img id="mood-result-img" src="" class="w-12 h-12 rounded-xl object-cover border border-amberGlow/30 shrink-0" alt="">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold text-amberGlow">نرشح لك الآن:</p>
+                        <h4 id="mood-result-name" class="font-bold text-sm text-parchment truncate"></h4>
+                        <p id="mood-result-price" class="text-xs text-mutedSand"></p>
+                    </div>
+                </div>
+                <button id="mood-add-btn" class="px-3.5 py-2 rounded-xl bg-amberGlow text-obsidian text-xs font-extrabold shrink-0">أضف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CART / ORDER SUMMARY MODAL ==================== -->
+    <div id="cart-modal" onclick="closeCartModal()" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-obsidian/80 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="w-full sm:max-w-md max-h-[85vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-mahogany border border-amberGlow/40 shadow-2xl overflow-hidden">
+            <div class="p-5 bg-espresso border-b border-amberGlow/20 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph-fill ph-receipt text-amberGlow text-2xl"></i>
+                    <h3 class="font-serifAr text-2xl font-bold text-parchment">ملخص طلبك</h3>
+                </div>
+                <button onclick="closeCartModal()" aria-label="إغلاق" class="w-8 h-8 rounded-full bg-mahogany border border-amberGlow/25 text-mutedSand flex items-center justify-center">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div id="cart-items-list" class="p-5 overflow-y-auto flex-1 space-y-3"></div>
+            <div class="p-5 bg-espresso border-t border-amberGlow/25 space-y-3">
+                <div id="min-order-hint" class="hidden text-[11px] text-amberLight/90 bg-obsidian/60 border border-amberGlow/30 rounded-xl px-3 py-2 text-center">
+                    ملاحظة: الحد الأدنى للشخص الواحد 5,000 د.ع (في حال عدم شراء أي سيكار).
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-mutedSand">المجموع الكلي:</span>
+                    <span id="cart-modal-total" class="text-xl font-extrabold text-amberLight">0 د.ع</span>
+                </div>
+                <p class="text-[11px] text-mutedSand/65 text-center">اعرض هذا الملخص للنادل لتسجيل طلبك بكل سهولة</p>
+                <button onclick="clearCart()" class="w-full py-2.5 rounded-xl border border-amberGlow/25 text-mutedSand text-xs font-semibold hover:bg-walnut transition-colors">
+                    تفريغ السلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-amberGlow text-obsidian text-xs font-extrabold shadow-xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-2"></div>
+
+    <!-- ==================== MAIN SCRIPT ==================== -->
+    <script>
+        /* =========================================================
+           1. REAL VENUE & SEATING GALLERY DATA (All 6 Authentic Photos)
+           ========================================================= */
+        const VENUE_GALLERY = [
+            {
+                file: 'assets/venue/leather-lounge.jpg',
+                caption: 'جلسات الجلد الكلاسيكية - لاونج السلطان',
+                sub: 'مقاعد تشيسترفيلد الفاخرة مع إضاءة الثريا الكلاسيكية وأجواء السيكار والقهوة'
+            },
+            {
+                file: 'assets/venue/fireplace-lattes.jpg',
+                caption: 'المدفأة والقهوة الدافئة',
+                sub: 'أجواء شتوية دافئة بجانب المدفأة مع القهوة المختصة والكتب'
+            },
+            {
+                file: 'assets/venue/piano-jazz-corner.jpg',
+                caption: 'ركن البيانو وموسيقى الجاز',
+                sub: 'زاوية البيانو الخشبي الكلاسيكي والمقعد المخملي الفاخر'
+            },
+            {
+                file: 'assets/venue/havana-corner.jpg',
+                caption: 'لوحة هافانا الكلاسيكية والزاوية الهادئة',
+                sub: 'تفاصيل مستوحاة من هافانا 1926 بإضاءة خافتة وطاولات خشبية طبيعية'
+            },
+            {
+                file: 'assets/venue/classic-hallway.jpg',
+                caption: 'الممر الكلاسيكي والإضاءة الدافئة',
+                sub: 'تصميم داخلي أنيق يجمع بين الفخامة والهدوء'
+            },
+            {
+                file: 'assets/venue/latte-art-table.jpg',
+                caption: 'فن اللاتيه على الطاولة الخشبية',
+                sub: 'كوب قهوتك المختصة محضّر بعناية على طاولات الخشب الطبيعي'
+            }
+        ];
+
+        /* =========================================================
+           2. COMPLETE EXTRACTED MENU DATA (9 Categories • 57 Authentic Items)
+           ========================================================= */
+        const MENU_CATEGORIES = [
+            {
+                id: 'snacks',
+                titleAr: 'سناك وحلويات',
+                titleEn: 'Snacks & Desserts',
+                items: [
+                    { id: 's1', nameAr: 'كرزات', nameEn: 'Mixed Roasted Nuts', size: '120 غ', price: 4000, priceText: '4,000 د.ع', img: 'assets/menu/snack-nuts.jpg', tags: ['snacks'], mood: 'calm', desc: 'تشكيلة مقرمشة من المكسرات المحمصة الطازجة (120 غرام) مثالية بجانب قهوتك.' },
+                    { id: 's2', nameAr: 'براونيز دبل جوكلت', nameEn: 'Double Chocolate Brownies', price: 7500, priceText: '7,500 د.ع', img: 'assets/menu/snack-brownies.jpg', tags: ['snacks', 'sweet', 'popular'], mood: 'sweet', desc: 'قطعة براونيز غنية بطبقتين من الشوكولاتة الداكنة ورقائق الشوكولاتة الفاخرة.' },
+                    { id: 's3', nameAr: 'سان بلو بيري', nameEn: 'San Sebastian Blueberry', price: 7000, priceText: '7,000 د.ع', img: 'assets/menu/snack-san-blueberry.jpg', tags: ['snacks', 'sweet', 'popular'], mood: 'sweet', desc: 'تشيز كيك سان سيباستيان كريمي ناعم ممزوج بقطع التوت الأزرق الطبيعي.' },
+                    { id: 's4', nameAr: 'جوكلت كيك', nameEn: 'Chocolate Cake', price: 7500, priceText: '7,500 د.ع', img: 'assets/menu/snack-chocolate-cake.jpg', tags: ['snacks', 'sweet', 'popular'], mood: 'sweet', desc: 'كيك الشوكولاتة الفاخر بطبقات غنية من الكاكاو والغاناش الناعم.' },
+                    { id: 's5', nameAr: 'جيز كيك جيري', nameEn: 'Cherry Cheesecake', price: 7500, priceText: '7,500 د.ع', img: 'assets/menu/snack-cherry-cheesecake.jpg', tags: ['snacks', 'sweet'], mood: 'sweet', desc: 'تشيز كيك مخملي بقاعدة بسكويت مقرمشة وتغطية الكرز الغنية.' },
+                    { id: 's6', nameAr: 'مفن جوكلت', nameEn: 'Chocolate Muffin', price: 4000, priceText: '4,000 د.ع', img: 'assets/menu/snack-choc-muffin.jpg', tags: ['snacks', 'sweet'], mood: 'sweet', desc: 'مافن طري مخبوز يومياً بنكهة الشوكولاتة الداكنة.' },
+                    { id: 's7', nameAr: 'مفن فانلا', nameEn: 'Vanilla Muffin', price: 4000, priceText: '4,000 د.ع', img: 'assets/menu/snack-vanilla-muffin.jpg', tags: ['snacks', 'sweet'], mood: 'calm', desc: 'مافن الفانيلا الهش بلمسة شوكولاتة دافئة مع القهوة.' },
+                    { id: 's8', nameAr: 'بستاشيو كيك', nameEn: 'Pistachio Cake', price: 7500, priceText: '7,500 د.ع', img: 'assets/menu/snack-pistachio-cake.jpg', tags: ['snacks', 'sweet', 'popular'], mood: 'sweet', desc: 'طبقات فاخرة من كيك الفستق الحلبي وكريمة البستاشيو الناعمة.' }
+                ]
+            },
+            {
+                id: 'hot',
+                titleAr: 'مشروبات حارّة',
+                titleEn: 'Hot Drinks',
+                items: [
+                    { id: 'h1', nameAr: 'اسبريسو', nameEn: 'Espresso', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/hot-espresso.jpg', tags: ['hot', 'popular'], mood: 'energy', desc: 'خلاصة قهوة مختصة مركّزة بكريما ذهبية غنية وقوام متوازن.' },
+                    { id: 'h2', nameAr: 'كورتادو', nameEn: 'Cortado', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/hot-cortado.jpg', tags: ['hot', 'popular'], mood: 'energy', desc: 'توازن مثالي بين الإسبريسو القوي وكمية متساوية من الحليب المبخر الدافئ.' },
+                    { id: 'h3', nameAr: 'لاتيه', nameEn: 'Caffè Latte', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/hot-latte.jpg', tags: ['hot', 'popular'], mood: 'calm', desc: 'إسبريسو فاخر مع حليب مبخر ناعم ورغوة مخملية رقيقة.' },
+                    { id: 'h4', nameAr: 'موكا', nameEn: 'Caffè Mocha', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/hot-mocha.jpg', tags: ['hot', 'sweet'], mood: 'sweet', desc: 'مزيج دافئ من الإسبريسو والشوكولاتة الغنية والحليب المبخر.' },
+                    { id: 'h5', nameAr: 'كاباتشينو', nameEn: 'Cappuccino', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/hot-cappuccino.jpg', tags: ['hot', 'popular'], mood: 'calm', desc: 'إسبريسو كلاسيكي متوّج برغوة حليب كثيفة وناعمة.' },
+                    { id: 'h6', nameAr: 'سبانش لاتيه', nameEn: 'Spanish Latte', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/hot-spanish-latte.jpg', tags: ['hot', 'sweet', 'popular'], mood: 'sweet', desc: 'إسبريسو ساخن ممزوج بالحليب المبخر والحليب المكثف المحلى.' },
+                    { id: 'h7', nameAr: 'اسبرسو ماكياتو', nameEn: 'Espresso Macchiato', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/hot-espresso-macchiato.jpg', tags: ['hot'], mood: 'energy', desc: 'شوت إسبريسو قوي بلمسة خفيفة من رغوة الحليب المخملية.' },
+                    { id: 'h8', nameAr: 'كوب شاي', nameEn: 'Classic Hot Tea', price: 2000, priceText: '2,000 د.ع', img: 'assets/menu/hot-tea.jpg', tags: ['hot'], mood: 'calm', desc: 'شاي أسود فاخر مخدّر بعناية يقدم ساخناً في فنجان السلطان.' },
+                    { id: 'h9', nameAr: 'قهوة تُركيه', nameEn: 'Turkish Coffee', price: 4500, priceText: '4,500 د.ع', img: 'assets/menu/hot-turkish-coffee.jpg', tags: ['hot', 'popular'], mood: 'calm', desc: 'قهوة تركية أصيلة مطحونة ناعماً بوجه غني ونكهة كلاسيكية.' },
+                    { id: 'h10', nameAr: 'شاي كرك', nameEn: 'Karak Tea', price: 4000, priceText: '4,000 د.ع', img: 'assets/menu/hot-karak-tea.jpg', tags: ['hot', 'sweet', 'popular'], mood: 'calm', desc: 'شاي كرك دافئ بالحليب والهيل والبهارات العطرية بقوام كريمي.' },
+                    { id: 'h11', nameAr: 'هوت شوكلت', nameEn: 'Hot Chocolate', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/hot-chocolate.jpg', tags: ['hot', 'sweet'], mood: 'sweet', desc: 'شوكولاتة ساخنة غنية ومخملية مزينة برقائق الكاكاو.' },
+                    { id: 'h12', nameAr: 'امريكانو', nameEn: 'Hot Americano', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/hot-americano.jpg', tags: ['hot'], mood: 'energy', desc: 'إسبريسو مزدوج ممزوج بماء ساخن لمذاق قهوة صافي ومتوازن.' },
+                    { id: 'h13', nameAr: 'ماتشا لاتيه', nameEn: 'Matcha Latte', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/hot-matcha-latte.jpg', tags: ['hot', 'popular'], mood: 'calm', desc: 'شاي ماتشا ياباني أخضر فاخر ممزوج بالحليب المبخر ورسمة لاتيه ناعمة.' },
+                    { id: 'h14', nameAr: 'ليتشي بلو', nameEn: 'Blue Lychee Latte', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/hot-lychee-blue.jpg', tags: ['hot', 'sweet'], mood: 'calm', desc: 'لاتيه دافئ مميز بلونه الأزرق الطبيعي ونكهة الليتشي المخملية.' },
+                    { id: 'h15', nameAr: 'شوندر لاتيه', nameEn: 'Beetroot Latte', price: 5000, priceText: '5,000 د.ع', img: 'assets/menu/hot-beetroot-latte.jpg', tags: ['hot'], mood: 'calm', desc: 'لاتيه مخملي دافئ ممزوج بخلاصة الشوندر الطبيعية والحليب المبخر برغوة ناعمة.' }
+                ]
+            },
+            {
+                id: 'cold',
+                titleAr: 'مشروبات باردة',
+                titleEn: 'Cold Coffee & Drinks',
+                items: [
+                    { id: 'c1', nameAr: 'V60 كولومبي / اثيوبي / Red Fruit', nameEn: 'V60 Pour Over', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/cold-v60.jpg', tags: ['cold', 'popular'], mood: 'calm', desc: 'قهوة مقطرة مختصة بنكهات إثيوبيا وكولومبيا وإيحاءات الفواكه الحمراء المنعشة.' },
+                    { id: 'c2', nameAr: 'Cold brew', nameEn: 'Cold Brew', size: '200 مل', price: 7500, priceText: '7,500 د.ع', img: 'assets/menu/cold-brew.jpg', tags: ['cold', 'popular'], mood: 'energy', desc: 'قهوة مخمرة على البارد (200 مل) لساعات طويلة لقوام ناعم وتركيز عالٍ من الكافيين.' },
+                    { id: 'c3', nameAr: 'آيس امريكانو', nameEn: 'Iced Americano', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/cold-iced-americano.jpg', tags: ['cold'], mood: 'energy', desc: 'إسبريسو مزدوج غني مع ماء بارد وثلج، انتعاش كلاسيكي صافي.' },
+                    { id: 'c4', nameAr: 'آيس لاتيه', nameEn: 'Iced Latte', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/cold-iced-latte.jpg', tags: ['cold', 'popular'], mood: 'calm', desc: 'توازن مثالي بين الإسبريسو الفاخر والحليب البارد مع مكعبات الثلج.' },
+                    { id: 'c5', nameAr: 'آيس سبانش لاتيه', nameEn: 'Iced Spanish Latte', price: 6500, priceText: 'من 6,500 د.ع', img: 'assets/menu/cold-iced-spanish-latte.jpg', tags: ['cold', 'sweet', 'popular'], mood: 'sweet', desc: 'إسبريسو مثلج مع الحليب البارد ولمسة الحليب المكثف المحلى الغني.' },
+                    { id: 'c6', nameAr: 'آيس موكا', nameEn: 'Iced Mocha', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/cold-iced-mocha.jpg', tags: ['cold', 'sweet'], mood: 'sweet', desc: 'مزيج فاخر من الإسبريسو والشوكولاتة الداكنة والحليب المثلج.' },
+                    { id: 'c7', nameAr: '7up', nameEn: '7UP', price: 1000, priceText: '1,000 د.ع', img: 'assets/menu/cold-7up.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'مشروب غازي بارد بنكهة الليمون المنعش.' },
+                    { id: 'c8', nameAr: 'جرجل', nameEn: 'Jarjal Special', price: 5000, priceText: '5,000 د.ع', img: 'assets/menu/cold-jarjal.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'مشروب السلطان البارد والمنعش المقدم بأسلوبنا الخاص.' },
+                    { id: 'c9', nameAr: 'مياه غازيه', nameEn: 'Tonic Soda', price: 2000, priceText: '2,000 د.ع', img: 'assets/menu/cold-tonic-soda.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'مياه غازية فوارة باردة مثالية للانتعاش.' },
+                    { id: 'c10', nameAr: 'Tiger', nameEn: 'Wild Tiger Energy', price: 2000, priceText: '2,000 د.ع', img: 'assets/menu/cold-tiger.jpg', tags: ['cold'], mood: 'energy', desc: 'مشروب طاقة وايلد تايكر يقدم بارداً لتجديد النشاط.' },
+                    { id: 'c11', nameAr: 'Red bull', nameEn: 'Red Bull', price: 3500, priceText: '3,500 د.ع', img: 'assets/menu/cold-redbull.jpg', tags: ['cold'], mood: 'energy', desc: 'مشروب الطاقة الكلاسيكي ريد بول يقدم مثلجاً.' },
+                    { id: 'c12', nameAr: 'ماء', nameEn: 'Mineral Water', size: '1 قط.', price: 1000, priceText: '1,000 د.ع', img: 'assets/menu/cold-water.jpg', tags: ['cold'], mood: 'calm', desc: 'مياه شرب نقية مبردة.' },
+                    { id: 'c13', nameAr: 'كولا زيرو', nameEn: 'Coca-Cola Zero', price: 1000, priceText: '1,000 د.ع', img: 'assets/menu/cold-cola-zero.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'كوكاكولا زيرو بدون سكر تقدم باردة.' },
+                    { id: 'c14', nameAr: 'ايس كراميل لاتيه', nameEn: 'Iced Caramel Latte', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/cold-iced-latte.jpg', tags: ['cold', 'sweet'], mood: 'sweet', desc: 'لاتيه مثلج ممزوج بصلصة الكراميل الذهبية الفاخرة.' }
+                ]
+            },
+            {
+                id: 'mojito',
+                titleAr: 'موهيتو',
+                titleEn: 'Mojito',
+                items: [
+                    { id: 'm1', nameAr: 'Original', nameEn: 'Original Mojito', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/mojito-original.jpg', tags: ['cold', 'refreshing', 'popular'], mood: 'refreshing', desc: 'ليمون طازج وأوراق النعناع مع ثلج مجروش ومياه فوارة.' },
+                    { id: 'm2', nameAr: 'توت ازرق', nameEn: 'Blueberry Mojito', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/mojito-blueberry.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'موهيتو منعش غني بحبات التوت الأزرق والليمون والنعناع.' },
+                    { id: 'm3', nameAr: 'باشن فروت', nameEn: 'Passion Fruit Mojito', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/mojito-passionfruit.jpg', tags: ['cold', 'refreshing', 'popular'], mood: 'refreshing', desc: 'نكهة الباشن فروت الاستوائية الطازجة مع لمسة حموضة الليمون.' },
+                    { id: 'm4', nameAr: 'بلو هاواي', nameEn: 'Blue Hawaii Mojito', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/mojito-blue-hawaii.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'طبقات زرقاء استوائية منعشة بألوان ساحرة ومذاق غني.' },
+                    { id: 'm5', nameAr: 'فراوله', nameEn: 'Strawberry Mojito', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/mojito-strawberry.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'موهيتو الفراولة اللذيذ مع شرائح الليمون وأوراق النعناع.' }
+                ]
+            },
+            {
+                id: 'mexican',
+                titleAr: 'مكسيكي',
+                titleEn: 'Mexican',
+                items: [
+                    { id: 'mx1', nameAr: 'تايكر', nameEn: 'Mexican Tiger', price: 4500, priceText: '4,500 د.ع', img: 'assets/menu/mexican-tiger.jpg', tags: ['cold', 'refreshing'], mood: 'energy', desc: 'خلطة مكسيكية حامضة ومنعشة مع مشروب الطاقة تايكر والليمون والملح.' },
+                    { id: 'mx2', nameAr: 'شعير', nameEn: 'Mexican Malt', price: 4500, priceText: '4,500 د.ع', img: 'assets/menu/mexican-malt.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'مشروب شعير بالنكهة المكسيكية المميزة مع الملح والليمون الطازج.' },
+                    { id: 'mx3', nameAr: 'Red Bull', nameEn: 'Mexican Red Bull', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/mexican-redbull.jpg', tags: ['cold', 'refreshing', 'popular'], mood: 'energy', desc: 'خلطة السلطان المكسيكية الفاخرة مع مشروب الطاقة ريد بول والليمون.' }
+                ]
+            },
+            {
+                id: 'juices',
+                titleAr: 'عصائر',
+                titleEn: 'Fresh Juices',
+                items: [
+                    { id: 'j1', nameAr: 'عصير برتقال طبيعي', nameEn: 'Fresh Orange Juice', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/juice-orange.jpg', tags: ['cold', 'refreshing', 'popular'], mood: 'refreshing', desc: 'عصير برتقال طازج معصور يومياً بدون أي إضافات.' },
+                    { id: 'j2', nameAr: 'ليمون ونعناع', nameEn: 'Lemon & Mint', price: 6000, priceText: '6,000 د.ع', img: 'assets/menu/juice-lemon-mint.jpg', tags: ['cold', 'refreshing', 'popular'], mood: 'refreshing', desc: 'انتعاش طبيعي مثلج من الليمون الطازج وأوراق النعناع.' },
+                    { id: 'j3', nameAr: 'بيكانتي', nameEn: 'Picante Juice', price: 7000, priceText: '7,000 د.ع', img: 'assets/menu/juice-picante.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'خلطة السلطان الخاصة من الفواكه الاستوائية اللذيذة.' }
+                ]
+            },
+            {
+                id: 'icecream',
+                titleAr: 'آيس كريم',
+                titleEn: 'Ice Cream',
+                items: [
+                    { id: 'ic1', nameAr: 'افوكاتو اورجنل', nameEn: 'Original Affogato', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/icecream-affogato.jpg', tags: ['cold', 'sweet', 'popular'], mood: 'sweet', desc: 'آيس كريم فانيلا فاخر مغمور بشوت إسبريسو ساخن وصلصة الكراميل والشوكولاتة.' }
+                ]
+            },
+            {
+                id: 'icedtea',
+                titleAr: 'شاي مثلج',
+                titleEn: 'Iced Tea',
+                items: [
+                    { id: 'it1', nameAr: 'كركدية', nameEn: 'Hibiscus Iced Tea', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/icedtea-hibiscus.jpg', tags: ['cold', 'refreshing', 'popular'], mood: 'calm', desc: 'شاي كركدية مثلج بلون ياقوتي ونكهة منعشة متوازنة.' },
+                    { id: 'it2', nameAr: 'باشن فروت', nameEn: 'Passion Fruit Iced Tea', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/icedtea-passionfruit.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'شاي مثلج ممزوج بنكهة الباشن فروت الغنية.' },
+                    { id: 'it3', nameAr: 'انناس', nameEn: 'Pineapple Iced Tea', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/icedtea-pineapple.jpg', tags: ['cold', 'refreshing'], mood: 'refreshing', desc: 'شاي مثلج بارد بنكهة الأناناس الاستوائي المنعش.' },
+                    { id: 'it4', nameAr: 'ليمون', nameEn: 'Lemon Iced Tea', price: 5500, priceText: '5,500 د.ع', img: 'assets/menu/icedtea-lemon.jpg', tags: ['cold', 'refreshing'], mood: 'calm', desc: 'الشاي المثلج الكلاسيكي مع شرائح الليمون الطازجة.' }
+                ]
+            },
+            {
+                id: 'milkshake',
+                titleAr: 'ميلك شيك',
+                titleEn: 'Milkshake',
+                items: [
+                    { id: 'ms1', nameAr: 'اوريو', nameEn: 'Oreo Milkshake', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/shake-oreo.jpg', tags: ['cold', 'sweet', 'popular'], mood: 'sweet', desc: 'ميلك شيك كريمي كثيف ممزوج ببسكويت الأوريو ورشة الكاكاو.' },
+                    { id: 'ms2', nameAr: 'نوتيلا', nameEn: 'Nutella Milkshake', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/shake-nutella.jpg', tags: ['cold', 'sweet', 'popular'], mood: 'sweet', desc: 'نكهة شوكولاتة البندق نوتيلا الغنية بقوام مخملي.' },
+                    { id: 'ms3', nameAr: 'بستاشيو', nameEn: 'Pistachio Milkshake', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/shake-pistachio.jpg', tags: ['cold', 'sweet'], mood: 'sweet', desc: 'ميلك شيك الفستق الحلبي الفاخر لمحبي النكهات الراقية.' },
+                    { id: 'ms4', nameAr: 'لوتس', nameEn: 'Lotus Milkshake', price: 6500, priceText: '6,500 د.ع', img: 'assets/menu/shake-lotus.jpg', tags: ['cold', 'sweet'], mood: 'sweet', desc: 'بسكويت اللوتس المكرمل مع آيس كريم الفانيلا الكريمي.' }
+                ]
+            }
+        ];
+
+        const ALL_ITEMS = MENU_CATEGORIES.flatMap(cat =>
+            cat.items.map(item => ({ ...item, categoryAr: cat.titleAr, categoryId: cat.id }))
+        );
+
+        let cart = {};
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let activeLightboxIdx = 0;
+
+        /* =========================================================
+           3. PARALLAX WATERMARK & TEXT LAYER
+           ========================================================= */
+        function buildWatermarkText() {
+            const container = document.getElementById('watermark-text-layer');
+            let html = '';
+            for (let r = 0; r < 14; r++) {
+                html += `<div class="wm-row" style="margin-left:${r % 2 === 0 ? '0' : '-130px'}">`;
+                for (let c = 0; c < 6; c++) {
+                    html += `<span class="wm-word">Alsultan Coffee House</span>`;
+                }
+                html += `</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            document.getElementById('venue-bg').style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(1.04)`;
+            document.getElementById('watermark-text-layer').style.transform = `rotate(-18deg) translate3d(${y * -0.04}px, ${y * -0.07}px, 0)`;
+
+            const nav = document.getElementById('sticky-nav');
+            if (y > 140) nav.classList.add('shadow-2xl');
+            else nav.classList.remove('shadow-2xl');
+
+            updateActiveNavOnScroll();
+        }, { passive: true });
+
+        /* =========================================================
+           4. MOBILE-SAFE "NOBLE BLOOD" JAZZ SUITE AUDIO PLAYER
+              (Native HTML5 <audio> works on iOS even in Silent Mode,
+               Android Chrome, and WhatsApp/Instagram in-app browsers)
+           ========================================================= */
+        const jazzAudio = document.getElementById('jazz-audio');
+        const volumeSlider = document.getElementById('volume-slider');
+        let isPlaying = false;
+        let isMuted = false;
+
+        const JAZZ_TIMELINE = [
+            { start: 0, end: 9.4, label: 'Intro • مدخل هادئ' },
+            { start: 9.4, end: 28.2, label: 'Theme A • اللحن الرئيسي' },
+            { start: 28.2, end: 37.6, label: 'Bridge • جسر الجاز الدافئ' },
+            { start: 37.6, end: 999, label: 'Theme B • الختام الكلاسيكي' }
+        ];
+
+        function getJazzSectionLabel(sec) {
+            const found = JAZZ_TIMELINE.find(s => sec >= s.start && sec < s.end);
+            return found ? found.label : 'Noble Blood • Jazz Suite';
+        }
+
+        function configureMobileAudioSession() {
+            // Force iOS media playback session so audio plays even when hardware Silent switch is ON
+            if ('audioSession' in navigator) {
+                try { navigator.audioSession.type = 'playback'; } catch (_) {}
+            }
+            if ('mediaSession' in navigator) {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: 'Noble Blood (Jazz Suite)',
+                        artist: 'Alsultan Coffee House',
+                        album: 'السلطان كوفي هاوس',
+                        artwork: [
+                            { src: 'assets/venue/fireplace-lattes.jpg', sizes: '512x512', type: 'image/jpeg' }
+                        ]
+                    });
+                    navigator.mediaSession.setActionHandler('play', () => startJazz());
+                    navigator.mediaSession.setActionHandler('pause', () => stopJazz());
+                } catch (_) {}
+            }
+        }
+        // Pre-configure iOS playback session early
+        configureMobileAudioSession();
+
+        function startJazz() {
+            configureMobileAudioSession();
+            isMuted = false;
+            jazzAudio.muted = false;
+            document.getElementById('mute-icon').className = 'ph-fill ph-speaker-high text-base';
+            try { jazzAudio.volume = parseFloat(volumeSlider.value); } catch (_) {}
+
+            // Must call .play() synchronously inside user tap gesture for iOS/Android
+            const playPromise = jazzAudio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                document.getElementById('music-section-label').textContent = 'جاري التشغيل...';
+                playPromise.then(() => {
+                    isPlaying = true;
+                    updateMusicUI();
+                }).catch(() => {
+                    isPlaying = false;
+                    updateMusicUI();
+                    showToast('اضغط على أسطوانة الجاز بالأسفل لتشغيل الصوت');
+                });
+            } else {
+                isPlaying = !jazzAudio.paused;
+                updateMusicUI();
+            }
+        }
+
+        function stopJazz() {
+            jazzAudio.pause();
+            isPlaying = false;
+            updateMusicUI();
+        }
+
+        function toggleJazzMusic() {
+            if (!jazzAudio.paused) stopJazz();
+            else startJazz();
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            jazzAudio.muted = isMuted;
+            document.getElementById('mute-icon').className = isMuted
+                ? 'ph-fill ph-speaker-slash text-base text-red-400'
+                : 'ph-fill ph-speaker-high text-base';
+        }
+
+        volumeSlider.addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            try { jazzAudio.volume = v; } catch (_) {}
+            if (v > 0 && isMuted) {
+                isMuted = false;
+                jazzAudio.muted = false;
+                document.getElementById('mute-icon').className = 'ph-fill ph-speaker-high text-base';
+            }
+        });
+
+        jazzAudio.addEventListener('play', () => {
+            isPlaying = true;
+            updateMusicUI();
+        });
+
+        jazzAudio.addEventListener('pause', () => {
+            isPlaying = false;
+            updateMusicUI();
+        });
+
+        jazzAudio.addEventListener('waiting', () => {
+            if (isPlaying) {
+                document.getElementById('music-section-label').textContent = 'جاري تحميل الموسيقى...';
+            }
+        });
+
+        jazzAudio.addEventListener('timeupdate', () => {
+            if (!jazzAudio.paused) {
+                document.getElementById('music-section-label').textContent = getJazzSectionLabel(jazzAudio.currentTime);
+            }
+        });
+
+        function updateMusicUI() {
+            const icon = document.getElementById('music-icon');
+            const eq = document.getElementById('equalizer');
+            const disc = document.getElementById('vinyl-disc');
+            if (isPlaying && !jazzAudio.paused) {
+                icon.className = 'ph-fill ph-pause text-obsidian text-[10px]';
+                eq.classList.add('eq-playing');
+                disc.classList.remove('vinyl-paused');
+                document.getElementById('music-section-label').textContent = getJazzSectionLabel(jazzAudio.currentTime);
+            } else {
+                icon.className = 'ph-fill ph-play text-obsidian text-[10px]';
+                eq.classList.remove('eq-playing');
+                disc.classList.add('vinyl-paused');
+                document.getElementById('music-section-label').textContent = 'متوقف مؤقتاً • Jazz Suite';
+            }
+        }
+
+        function enterMenu(withMusic) {
+            document.getElementById('intro-overlay').classList.add('hidden-curtain');
+            if (withMusic) {
+                startJazz();
+            }
+        }
+
+        /* =========================================================
+           5. RENDER MENU, GALLERY & NAVIGATION
+           ========================================================= */
+        function renderCategoryNav() {
+            const nav = document.getElementById('category-nav');
+            const tabs = MENU_CATEGORIES.map(c => ({ id: c.id, title: c.titleAr }));
+            tabs.push({ id: 'atmosphere', title: 'الجلسات والأجواء' });
+
+            nav.innerHTML = tabs.map((t, idx) => `
+                <button onclick="scrollToSection('${t.id}')" data-nav="${t.id}"
+                    class="nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all
+                    ${idx === 0 ? 'bg-amberGlow text-obsidian border-amberGlow shadow-md' : 'bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow'}">
+                    ${t.title}
+                </button>
+            `).join('');
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            let html = '';
+
+            MENU_CATEGORIES.forEach(cat => {
+                const items = cat.items.filter(item => {
+                    const okFilter = currentFilter === 'all' || item.tags.includes(currentFilter);
+                    const q = currentSearch.trim().toLowerCase();
+                    const okSearch = !q ||
+                        item.nameAr.toLowerCase().includes(q) ||
+                        item.nameEn.toLowerCase().includes(q) ||
+                        item.desc.toLowerCase().includes(q) ||
+                        cat.titleAr.toLowerCase().includes(q) ||
+                        cat.titleEn.toLowerCase().includes(q);
+                    return okFilter && okSearch;
+                });
+                if (items.length === 0) return;
+
+                html += `
+                <section id="section-${cat.id}" class="menu-section scroll-mt-24 reveal">
+                    <div class="flex items-end justify-between border-b border-amberGlow/25 pb-3.5 mb-6">
+                        <div>
+                            <p class="font-serifEn italic text-amberGlow text-xs tracking-[0.2em] uppercase mb-1">${cat.titleEn}</p>
+                            <h2 class="font-serifAr text-3xl sm:text-4xl font-bold text-parchment leading-none">${cat.titleAr}</h2>
+                        </div>
+                        <span class="text-xs text-mutedSand/75">${items.length} ${items.length === 1 ? 'صنف' : 'أصناف'}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                        ${items.map(item => `
+                            <article onclick="openItemModal('${item.id}')" class="lounge-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+                                <div class="drink-img-wrap relative aspect-square w-full overflow-hidden bg-[#e6d5bc]">
+                                    <img src="${item.img}" alt="${item.nameAr}" loading="lazy" decoding="async"
+                                         class="w-full h-full object-cover">
+                                    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-mahogany/85 via-mahogany/20 to-transparent pointer-events-none"></div>
+                                    ${item.tags.includes('popular') ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-amberGlow/45 text-[10px] font-bold text-amberLight shadow">الأكثر طلباً</span>' : ''}
+                                    ${item.size ? `<span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded-full bg-obsidian/75 border border-amberGlow/30 text-[10px] font-semibold text-parchment">${item.size}</span>` : ''}
+                                </div>
+                                <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
+                                    <div>
+                                        <h3 class="font-bold text-parchment text-sm sm:text-base leading-snug line-clamp-2">${item.nameAr}</h3>
+                                        <p class="font-serifEn italic text-[11px] text-mutedSand/75 truncate mt-0.5">${item.nameEn}</p>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-2 border-t border-amberGlow/15">
+                                        <span class="text-xs sm:text-sm font-extrabold text-amberLight">${item.priceText}</span>
+                                        <button onclick="event.stopPropagation(); addToCart('${item.id}')" aria-label="إضافة ${item.nameAr}"
+                                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amberGlow text-obsidian flex items-center justify-center hover:brightness-110 active:scale-90 transition-all shadow">
+                                            <i class="ph-bold ph-plus text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </section>`;
+            });
+
+            if (!html) {
+                html = `
+                <div class="text-center py-16 lounge-card rounded-3xl">
+                    <i class="ph ph-coffee text-5xl text-amberGlow/60 mb-3 block"></i>
+                    <h3 class="font-bold text-lg text-parchment">لم نجد صنفاً بهذا الاسم</h3>
+                    <p class="text-xs text-mutedSand/70 mt-1">جرب البحث بكلمة أخرى أو إعادة ضبط الفلتر.</p>
+                </div>`;
+            }
+
+            container.innerHTML = html;
+            observeReveals();
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('atmosphere-gallery');
+            grid.innerHTML = VENUE_GALLERY.map((g, idx) => `
+                <div onclick="openLightbox(${idx})"
+                    class="gallery-card lounge-card rounded-2xl overflow-hidden cursor-pointer group">
+                    <div class="gallery-img-wrap relative aspect-[4/3] w-full overflow-hidden bg-obsidian">
+                        <img src="${g.file}"
+                             alt="${g.caption}"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-full object-cover brightness-95">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/92 via-obsidian/20 to-transparent"></div>
+                        <div class="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="font-serifAr text-lg font-bold text-parchment leading-snug">${g.caption}</p>
+                                <p class="text-[11px] text-mutedSand/85 line-clamp-1 mt-0.5">${g.sub}</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-obsidian/75 border border-amberGlow/40 text-amberLight flex items-center justify-center shrink-0 group-hover:bg-amberGlow group-hover:text-obsidian transition-colors">
+                                <i class="ph ph-arrows-out-simple text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =========================================================
+           6. SCROLL SYNC, SEARCH & FILTERS
+           ========================================================= */
+        function observeReveals() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.05 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(`section-${id}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateActiveNavOnScroll() {
+            const sections = document.querySelectorAll('.menu-section, #section-atmosphere');
+            let activeId = null;
+            sections.forEach(sec => {
+                const r = sec.getBoundingClientRect();
+                if (r.top <= 170 && r.bottom >= 100) {
+                    activeId = sec.id.replace('section-', '');
+                }
+            });
+            if (!activeId) return;
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                if (btn.dataset.nav === activeId) {
+                    btn.className = 'nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all bg-amberGlow text-obsidian border-amberGlow shadow-md';
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                } else {
+                    btn.className = 'nav-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow';
+                }
+            });
+        }
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            document.getElementById('clear-search').classList.toggle('hidden', !currentSearch);
+            renderMenu();
+        });
+
+        function clearSearch() {
+            currentSearch = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderMenu();
+        }
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                currentFilter = chip.dataset.filter;
+                document.querySelectorAll('.filter-chip').forEach(c => {
+                    c.className = 'filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-mahogany/75 text-mutedSand border-amberGlow/25 hover:border-amberGlow';
+                });
+                chip.className = 'filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border transition-all bg-amberGlow text-obsidian border-amberGlow';
+                renderMenu();
+            });
+        });
+
+        /* =========================================================
+           7. MODALS, LIGHTBOX, MOOD MATCHER & ORDER TRAY
+           ========================================================= */
+        function openItemModal(id) {
+            const item = ALL_ITEMS.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-img').alt = item.nameAr;
+            document.getElementById('modal-category').textContent = item.categoryAr;
+            document.getElementById('modal-name-ar').textContent = item.nameAr;
+            document.getElementById('modal-name-en').textContent = item.nameEn;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-price').textContent = item.priceText;
+            const sizeBadge = document.getElementById('modal-size-badge');
+            if (item.size) {
+                sizeBadge.textContent = item.size;
+                sizeBadge.classList.remove('hidden');
+            } else {
+                sizeBadge.classList.add('hidden');
+            }
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(item.id);
+                closeItemModal();
+            };
+            toggleModal('item-modal', true);
+        }
+        function closeItemModal() { toggleModal('item-modal', false); }
+
+        function openLightbox(idx) {
+            activeLightboxIdx = ((idx % VENUE_GALLERY.length) + VENUE_GALLERY.length) % VENUE_GALLERY.length;
+            const g = VENUE_GALLERY[activeLightboxIdx];
+            const img = document.getElementById('lightbox-img');
+            img.src = g.file;
+            img.alt = g.caption;
+            document.getElementById('lightbox-caption').textContent = g.caption;
+            document.getElementById('lightbox-sub').textContent = g.sub;
+            document.getElementById('lightbox-counter').textContent = `${activeLightboxIdx + 1} / ${VENUE_GALLERY.length}`;
+            toggleModal('lightbox-modal', true);
+        }
+        function stepLightbox(delta) {
+            openLightbox(activeLightboxIdx + delta);
+        }
+        function closeLightbox() { toggleModal('lightbox-modal', false); }
+
+        function openMoodModal() { toggleModal('mood-modal', true); }
+        function closeMoodModal() { toggleModal('mood-modal', false); }
+
+        function suggestByMood(mood) {
+            const pool = ALL_ITEMS.filter(i => i.mood === mood);
+            const pick = pool[Math.floor(Math.random() * pool.length)] || ALL_ITEMS[0];
+            document.getElementById('mood-result-img').src = pick.img;
+            document.getElementById('mood-result-img').alt = pick.nameAr;
+            document.getElementById('mood-result-name').textContent = pick.nameAr;
+            document.getElementById('mood-result-price').textContent = `${pick.nameEn} • ${pick.priceText}`;
+            document.getElementById('mood-add-btn').onclick = () => {
+                addToCart(pick.id);
+                closeMoodModal();
+            };
+            document.getElementById('mood-result').classList.remove('hidden');
+        }
+
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            updateCartUI();
+            const item = ALL_ITEMS.find(i => i.id === id);
+            showToast(`تمت إضافة "${item.nameAr}" إلى طلبك`);
+        }
+
+        function changeQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id] += delta;
+            if (cart[id] <= 0) delete cart[id];
+            updateCartUI();
+            renderCartItems();
+        }
+
+        function clearCart() {
+            cart = {};
+            updateCartUI();
+            renderCartItems();
+        }
+
+        function updateCartUI() {
+            let count = 0, total = 0;
+            Object.entries(cart).forEach(([id, qty]) => {
+                const item = ALL_ITEMS.find(i => i.id === id);
+                if (item) { count += qty; total += item.price * qty; }
+            });
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = count;
+            badge.classList.toggle('hidden', count === 0);
+            const formatted = `${total.toLocaleString('en-US')} د.ع`;
+            document.getElementById('cart-total-pill').textContent = formatted;
+            document.getElementById('cart-modal-total').textContent = formatted;
+            document.getElementById('min-order-hint').classList.toggle('hidden', count === 0 || total >= 5000);
+        }
+
+        function openCartModal() { renderCartItems(); toggleModal('cart-modal', true); }
+        function closeCartModal() { toggleModal('cart-modal', false); }
+
+        function renderCartItems() {
+            const list = document.getElementById('cart-items-list');
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-mutedSand/60"><i class="ph ph-coffee text-4xl mb-2 block"></i><p class="text-sm font-semibold">سلة الطلبات فارغة حالياً</p></div>`;
+                return;
+            }
+            list.innerHTML = entries.map(([id, qty]) => {
+                const item = ALL_ITEMS.find(i => i.id === id);
+                return `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-espresso border border-amberGlow/20">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${item.img}" class="w-12 h-12 rounded-xl object-cover border border-amberGlow/30 shrink-0" alt="${item.nameAr}">
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-parchment truncate">${item.nameAr}</h4>
+                            <p class="text-xs font-semibold text-amberGlow">${(item.price * qty).toLocaleString('en-US')} د.ع</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="changeQty('${id}', -1)" aria-label="إنقاص الكمية" class="w-7 h-7 rounded-lg bg-mahogany border border-amberGlow/30 text-parchment font-bold">-</button>
+                        <span class="text-sm font-bold w-4 text-center">${qty}</span>
+                        <button onclick="changeQty('${id}', 1)" aria-label="زيادة الكمية" class="w-7 h-7 rounded-lg bg-amberGlow text-obsidian font-bold">+</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleModal(id, show) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden', !show);
+            el.classList.toggle('flex', show);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2200);
+        }
+
+        /* Keyboard Support (Escape to close, Arrows for Lightbox) */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeItemModal();
+                closeLightbox();
+                closeMoodModal();
+                closeCartModal();
+            } else if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') stepLightbox(-1);
+                if (e.key === 'ArrowLeft') stepLightbox(1);
+            }
+        });
+
+        /* =========================================================
+           INITIALIZE
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            buildWatermarkText();
+            renderCategoryNav();
+            renderMenu();
+            renderGallery();
+        });
+    </script>
+</body>
+</html>
